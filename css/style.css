@@ -524,7 +524,20 @@ body.page-post .wrap {
 }
 
 .post-body > *:first-child { margin-top: 0; }
-.post-body p { margin: 0 0 1.2em; text-wrap: pretty; }
+.post-body p {
+  margin: 0 0 1.2em;
+  text-indent: 2em;            /* 中文段首缩进两字符 */
+  text-wrap: pretty;
+}
+
+/* 引用、列表、表格单元格里不缩进 */
+.post-body blockquote p,
+.post-body li p,
+.post-body td p,
+.post-body th p { text-indent: 0; }
+
+/* 纯图片段落不缩进 */
+.post-body p:has(> img) { text-indent: 0; }
 
 .post-body a {
   border-bottom: 1px solid var(--line-2);
