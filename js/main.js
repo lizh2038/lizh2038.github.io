@@ -1,15 +1,15 @@
-/* Paper theme — 交互：深色切换 / 阅读进度 / 目录高亮 */
+/* Paper theme — 交互：深浅色 / 阅读进度 / 目录 / 回到顶部 */
 (function () {
   'use strict';
 
-  /* ---------- 深浅色 ---------- */
   var root = document.documentElement;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 深浅色 ---------- */
   var toggle = document.getElementById('theme-toggle');
-  var meta = document.querySelector('meta[name="theme-color"]:not([media])');
 
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0e0e10' : '#ffffff');
   }
 
   if (toggle) {
@@ -20,56 +20,77 @@
     });
   }
 
-  /* ---------- 阅读进度 ---------- */
+  /* ---------- 元素引用 ---------- */
+  var header = document.getElementById('site-header');
+  var backtop = document.getElementById('backtop');
   var bar = document.getElementById('progress');
-  var body = document.getElementById('post-body');
+  var article = document.getElementById('post-body');
+  var layout = document.getElementById('post-layout');
+  var toc = document.getElementById('toc');
+  var tocMobile = document.getElementById('toc-mobile');
+  var lists = [
+    document.getElementById('toc-list'),
+    document.getElementById('toc-mobile-list')
+  ].filter(Boolean);
 
-  function onScroll() {
-    if (!bar) return;
-    if (!body) { bar.style.width = '0'; return; }
-    var rect = body.getBoundingClientRect();
-    var total = rect.height - window.innerHeight;
-    var passed = -rect.top;
-    var pct = total > 0 ? (passed / total) * 100 : (passed > 0 ? 100 : 0);
-    bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
-  }
+  /* ---------- 标题锚点 ---------- */
+  var headings = article
+    ? Array.prototype.slice.call(article.querySelectorAll('h2, h3')).filter(function (h) {
+        return (h.textContent || '').trim().length > 0;
+      })
+    : [];
+
+  headings.forEach(function (h, i) {
+    if (!h.id) h.id = 'sec-' + (i + 1);
+    var a = document.createElement('a');
+    a.className = 'anchor';
+    a.href = '#' + h.id;
+    a.textContent = '#';
+    a.setAttribute('aria-hidden', 'true');
+    a.tabIndex = -1;
+    h.appendChild(a);
+  });
 
   /* ---------- 目录 ---------- */
-  var toc = document.getElementById('toc');
-  var tocList = document.getElementById('toc-list');
-  var layout = document.getElementById('post-layout');
-  var headings = [];
+  var items = [];
 
-  if (body && toc && tocList) {
-    headings = Array.prototype.slice
-      .call(body.querySelectorAll('h2, h3'))
-      .filter(function (h) { return (h.textContent || '').trim().length > 0; });
+  function scrollToHeading(h) {
+    var top = h.getBoundingClientRect().top + window.pageYOffset - 20;
+    window.scrollTo({ top: top, behavior: reduced ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#' + h.id);
+  }
 
-    if (headings.length >= 3) {
-      headings.forEach(function (h, i) {
-        if (!h.id) {
-          h.id = 'sec-' + (i + 1);
-        }
+  function buildToc() {
+    if (!lists.length || headings.length < 3) return false;
+
+    lists.forEach(function (list) {
+      list.textContent = '';
+      headings.forEach(function (h) {
         var a = document.createElement('a');
         a.className = 'toc-item' + (h.tagName === 'H3' ? ' lv3' : '');
         a.href = '#' + h.id;
-        a.textContent = h.textContent.trim();
+        a.textContent = h.textContent.replace(/#$/, '').trim();
         a.title = a.textContent;
         a.addEventListener('click', function (e) {
           e.preventDefault();
-          var top = h.getBoundingClientRect().top + window.pageYOffset - 20;
-          window.scrollTo({ top: top, behavior: 'smooth' });
-          history.replaceState(null, '', '#' + h.id);
+          scrollToHeading(h);
+          var det = a.closest('details');
+          if (det && window.innerWidth <= 1120) det.open = false;
         });
-        tocList.appendChild(a);
+        list.appendChild(a);
       });
+    });
 
-      toc.hidden = false;
-      if (layout) layout.classList.add('has-toc');
-    }
+    items = headings.map(function (h, i) {
+      return lists.map(function (list) {
+        return list.children[i];
+      }).filter(Boolean);
+    });
+
+    if (toc) toc.hidden = false;
+    if (layout) layout.classList.add('has-toc');
+    return true;
   }
-
-  var items = tocList ? Array.prototype.slice.call(tocList.querySelectorAll('.toc-item')) : [];
 
   function syncActive() {
     if (!items.length) return;
@@ -79,15 +100,29 @@
       if (headings[i].getBoundingClientRect().top <= line) current = i;
       else break;
     }
-    items.forEach(function (el, i) {
-      el.classList.toggle('active', i === current);
+    items.forEach(function (group, i) {
+      group.forEach(function (el) {
+        el.classList.toggle('active', i === current);
+      });
     });
-    var active = items[current];
-    if (active) {
-      var box = tocList.getBoundingClientRect();
-      var r = active.getBoundingClientRect();
-      if (r.top < box.top || r.bottom > box.bottom) {
-        tocList.scrollTop += r.top - box.top - box.height / 2;
+  }
+
+  /* ---------- 滚动行为 ---------- */
+  function onScroll() {
+    var y = window.pageYOffset || root.scrollTop || 0;
+
+    if (header) header.classList.toggle('is-stuck', y > 8);
+    if (backtop) backtop.classList.toggle('show', y > 600);
+
+    if (bar) {
+      if (!article) {
+        bar.style.width = '0';
+      } else {
+        var rect = article.getBoundingClientRect();
+        var total = rect.height - window.innerHeight;
+        var passed = -rect.top;
+        var pct = total > 0 ? (passed / total) * 100 : (passed > 0 ? 100 : 0);
+        bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
       }
     }
   }
@@ -103,9 +138,19 @@
     });
   }, { passive: true });
 
+  window.addEventListener('resize', function () {
+    if (tocMobile && window.innerWidth > 1120) tocMobile.open = false;
+  });
+
+  if (backtop) {
+    backtop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+
   /* ---------- 外链新窗口 ---------- */
-  if (body) {
-    Array.prototype.forEach.call(body.querySelectorAll('a[href^="http"]'), function (a) {
+  if (article) {
+    Array.prototype.forEach.call(article.querySelectorAll('a[href^="http"]'), function (a) {
       if (a.hostname !== location.hostname) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
@@ -113,6 +158,7 @@
     });
   }
 
+  buildToc();
   onScroll();
   syncActive();
 })();

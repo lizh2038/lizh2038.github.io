@@ -7,7 +7,7 @@
   <title>拾荒笔记 · 读与写</title>
   <meta name="description" content="读书笔记、小说，和一些没处放的念头。">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="/css/style.css">
   <script>
     (function () {
@@ -20,9 +20,10 @@
   </script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="page-home">
+  <a class="skip-link" href="#main">跳到正文</a>
   <div class="progress" id="progress"></div>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/">
         <span class="brand-title">拾荒笔记</span>
@@ -30,16 +31,16 @@
       </a>
       <nav class="nav">
         
-          <a href="/">首页</a>
+          <a href="/" aria-current="page">首页</a>
         
           <a href="/archives">归档</a>
         
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色">
-          <svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <svg class="ico-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4.2"/>
             <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
           </svg>
-          <svg class="ico-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <svg class="ico-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
             <path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.9 6.9 0 0 0 11.1 11.1z"/>
           </svg>
         </button>
@@ -47,68 +48,99 @@
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="home">
-  <div class="home-head">
-    <h1 class="home-label">最近更新</h1>
-    <p class="home-desc">读书笔记、小说，和一些没处放的念头。</p>
-  </div>
-  <div class="cards">
+  <main class="wrap" id="main">
     
-      <article class="card">
-        <div class="card-meta">
-          <time datetime="2026-11-28T16:10:00.000Z">2026-11-29</time>
-          
-            <span class="dot">·</span><span>思想</span>
-          
-        </div>
-        <h2 class="card-title">
-          <a href="/2026/11/29/communism-teleology/">共产主义与历史目的论</a>
-        </h2>
-        <p class="card-excerpt">共产主义是不是历史预设的目的论？从目的论的两个构件出发，拆解马克思的釜底抽薪，并把列宁与卢森堡之争还原为中介问题。</p>
-        <a class="card-more" href="/2026/11/29/communism-teleology/">阅读全文 →</a>
-      </article>
-    
-      <article class="card">
-        <div class="card-meta">
-          <time datetime="2026-11-28T15:55:00.000Z">2026-11-28</time>
-          
-            <span class="dot">·</span><span>读书</span>
-          
-        </div>
-        <h2 class="card-title">
-          <a href="/2026/11/28/history-materialism/">解读历史唯物主义</a>
-        </h2>
-        <p class="card-excerpt">《马克思主义简明读本》系列 · 主编 韩喜平。从现实的人、物质实践，到生产关系与社会历史发展理论的通读整理。</p>
-        <a class="card-more" href="/2026/11/28/history-materialism/">阅读全文 →</a>
-      </article>
-    
-      <article class="card">
-        <div class="card-meta">
-          <time datetime="2026-09-20T14:00:00.000Z">2026-09-20</time>
-          
-            <span class="dot">·</span><span>小说</span>
-          
-        </div>
-        <h2 class="card-title">
-          <a href="/2026/09/20/rainy-night-scavenger/">雨夜拾荒者</a>
-        </h2>
-        <p class="card-excerpt">超现实主义中篇小说 · 约一万字。雨不是从天上落下来的，而是从地上升上去的。</p>
-        <a class="card-more" href="/2026/09/20/rainy-night-scavenger/">阅读全文 →</a>
-      </article>
-    
+<section class="hero">
+  <h1>读与写</h1>
+  <p>读书笔记、小说，和一些没处放的念头。</p>
+  <div class="stats">
+    <div class="stat"><b class="num">3</b><span>篇文章</span></div>
+    <div class="stat"><b class="num">11.8 万</b><span>总字数</span></div>
+    <div class="stat"><b class="num">2026.11.28</b><span>最近更新</span></div>
   </div>
 </section>
+
+<div class="section-head">
+  <div class="eyebrow">全部文章</div>
+  <a class="eyebrow" href="/archives">归档 →</a>
+</div>
+
+<div class="cards">
+  
+    <article class="card">
+      <div class="card-meta">
+        <time datetime="2026-11-28T16:10:00.000Z">2026.11.29</time>
+        
+          <span class="dot">·</span><span>思想</span>
+        
+      </div>
+      <h2 class="card-title">
+        <a href="/2026/11/29/communism-teleology/">共产主义与历史目的论</a>
+      </h2>
+      <p class="card-excerpt">共产主义是不是历史预设的目的论？从目的论的两个构件出发，拆解马克思的釜底抽薪，并把列宁与卢森堡之争还原为中介问题。</p>
+      <div class="card-foot">
+        <span class="num">33 分钟</span>
+        <span class="card-more">阅读全文<span class="arrow">→</span></span>
+      </div>
+    </article>
+  
+    <article class="card">
+      <div class="card-meta">
+        <time datetime="2026-11-28T15:55:00.000Z">2026.11.28</time>
+        
+          <span class="dot">·</span><span>读书</span>
+        
+      </div>
+      <h2 class="card-title">
+        <a href="/2026/11/28/history-materialism/">解读历史唯物主义</a>
+      </h2>
+      <p class="card-excerpt">《马克思主义简明读本》系列 · 主编 韩喜平。从现实的人、物质实践，到生产关系与社会历史发展理论的通读整理。</p>
+      <div class="card-foot">
+        <span class="num">236 分钟</span>
+        <span class="card-more">阅读全文<span class="arrow">→</span></span>
+      </div>
+    </article>
+  
+    <article class="card">
+      <div class="card-meta">
+        <time datetime="2026-09-20T14:00:00.000Z">2026.09.20</time>
+        
+          <span class="dot">·</span><span>小说</span>
+        
+      </div>
+      <h2 class="card-title">
+        <a href="/2026/09/20/rainy-night-scavenger/">雨夜拾荒者</a>
+      </h2>
+      <p class="card-excerpt">超现实主义中篇小说 · 约一万字。雨不是从天上落下来的，而是从地上升上去的。</p>
+      <div class="card-foot">
+        <span class="num">25 分钟</span>
+        <span class="card-more">阅读全文<span class="arrow">→</span></span>
+      </div>
+    </article>
+  
+</div>
 
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© 2026 拾荒笔记</span>
-      <span class="dot">·</span>
-      <span>由 <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> 驱动</span>
+      <div class="footer-left">
+        <span>© 2026 拾荒笔记</span>
+        <span class="dot">·</span>
+        <span>由 <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> 驱动</span>
+      </div>
+      <nav class="footer-nav">
+        <a href="/">首页</a>
+        <a href="/archives">归档</a>
+      </nav>
     </div>
   </footer>
+
+  <button class="backtop" id="backtop" type="button" aria-label="回到顶部">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
 
   <script src="/js/main.js"></script>
 </body>
